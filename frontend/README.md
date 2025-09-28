@@ -17,6 +17,7 @@ Aplicación web construida con React, TypeScript y Vite para la gestión (CRUD) 
 ## Funcionalidades Implementadas
 
 ### Gestión de Items
+
 - **Listado paginado** de items con información completa
 - **Creación** de nuevos items con validación
 - **Edición** de items existentes
@@ -24,6 +25,7 @@ Aplicación web construida con React, TypeScript y Vite para la gestión (CRUD) 
 - **Visualización detallada** de cada item
 
 ### Características de la Interfaz
+
 - **Tabla responsiva** con datos organizados
 - **Paginación** con navegación suave
 - **Modales** para formularios y detalles
@@ -32,6 +34,7 @@ Aplicación web construida con React, TypeScript y Vite para la gestión (CRUD) 
 - **Diseño responsive** con SCSS modules
 
 ### Funcionalidades Avanzadas
+
 - **Cache inteligente** con React Query
 - **Invalidación automática** de datos tras operaciones CRUD
 - **Manejo optimista** de actualizaciones
@@ -41,10 +44,12 @@ Aplicación web construida con React, TypeScript y Vite para la gestión (CRUD) 
 ## Instalación y Configuración
 
 ### Prerrequisitos
+
 - Node.js (versión 18 o superior)
 - pnpm (recomendado) o npm
 
 ### Instalación
+
 ```bash
 # Clonar el repositorio
 git clone https://github.com/frankinarvaez/labtica-tec.git
@@ -55,7 +60,9 @@ pnpm install
 ```
 
 ### Variables de Entorno
+
 Crear un archivo `.env` en la raíz del proyecto:
+
 ```env
 VITE_API_URL=http://localhost:8000
 ```
@@ -106,16 +113,19 @@ src/
 ## Uso de la Plataforma
 
 ### Navegación Principal
+
 La aplicación se centra en la página de items (`/items`) donde se pueden realizar todas las operaciones CRUD.
 
 ### Gestión de Items
 
 #### Ver Items
+
 - Los items se muestran en una tabla paginada
 - Cada fila muestra: ID, Nombre, Descripción, Precio y Stock
 - Navegación con botones de página y scroll automático
 
 #### Crear Item
+
 1. Hacer clic en "Nuevo Item"
 2. Completar el formulario con:
    - **Nombre**: Texto requerido (mín. 4 caracteres)
@@ -126,22 +136,26 @@ La aplicación se centra en la página de items (`/items`) donde se pueden reali
 4. Confirmar con "Guardar"
 
 #### Editar Item
+
 1. Hacer clic en "Editar" en la fila del item
 2. El formulario se precarga con los datos actuales
 3. Modificar los campos necesarios
 4. Confirmar cambios con "Actualizar"
 
 #### Ver Detalles
+
 1. Hacer clic en "Ver" en la fila del item
 2. Se abre un modal con información completa
 3. Incluye fechas de creación y actualización
 
 #### Eliminar Item
+
 1. Hacer clic en "Eliminar" en la fila del item
 2. Confirmar la acción en el diálogo
 3. El item se elimina permanentemente
 
 ### Estados de la Aplicación
+
 - **Carga**: Spinner con mensaje informativo
 - **Error**: Mensaje de error con opción de reintento
 - **Vacío**: Mensaje cuando no hay items disponibles
@@ -150,18 +164,22 @@ La aplicación se centra en la página de items (`/items`) donde se pueden reali
 ## Configuración Técnica
 
 ### Validación de Formularios
+
 Los formularios utilizan esquemas Zod para validación tipada:
+
 - Nombre: String mínimo 4 caracteres
 - Descripción: String mínimo 5 caracteres
 - Precio: Número positivo
 - Stock: Entero >= 0
 
 ### Gestión de Estado
+
 - **React Query** maneja el cache y sincronización con el servidor
 - **Invalidación automática** tras operaciones CRUD
 - **Estados optimistas** para mejor UX
 
 ### Estilos
+
 - **CSS Modules** para estilos encapsulados
 - **SASS** para características avanzadas de CSS
 - **Diseño responsive** adaptable a diferentes pantallas
@@ -169,6 +187,7 @@ Los formularios utilizan esquemas Zod para validación tipada:
 ## Integración con Backend
 
 La aplicación consume una API REST que debe proporcionar:
+
 - `GET /api/items` - Listado paginado
 - `POST /api/items` - Crear item
 - `GET /api/items/{id}` - Detalles item
@@ -176,6 +195,7 @@ La aplicación consume una API REST que debe proporcionar:
 - `DELETE /api/items/{id}` - Eliminar item
 
 ### Formato de Respuesta Esperado
+
 ```typescript
 // Item individual
 {
@@ -198,3 +218,10 @@ La aplicación consume una API REST que debe proporcionar:
   // ... Campos adicionales de Laravel
 }
 ```
+
+## Elección de tecnica
+
+He decidido utilizar **React con TypeScript y Vite** para el frontend, ya que TypeScript aporta tipado estático para mejorar la mantenibilidad y reducir errores en tiempo de compilación. Con Vite se obtiene un entorno de desarrollo rápido y optimizado, lo que agiliza las pruebas y la construcción del proyecto.
+
+Para los estilos opté por **Sass**, que facilita la organización del CSS mediante variables y módulos reutilizables, garantizando un diseño **responsivo** adaptado a distintos dispositivos. Además, la integración con librerías como **React Hook Form** y **Zod** permite implementar formularios con validación clara y sencilla, alineándose con los requisitos del CRUD.
+
