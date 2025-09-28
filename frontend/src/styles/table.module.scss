@@ -1,0 +1,375 @@
+.tableWrap {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.btnPrimary {
+  background: var(--primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow);
+}
+
+.btnPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.tableContainer {
+  background: var(--bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: var(--secondary);
+}
+
+.table th {
+  text-align: left;
+  padding: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  text-align: left;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: var(--secondary);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.itemName {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.price {
+  font-weight: 600;
+  color: var(--success);
+}
+
+.stock {
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.badge.inStock {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.badge.outOfStock {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnSecondary {
+  background: var(--secondary);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.btnEdit {
+  background: var(--warning);
+  color: white;
+}
+
+.btnDanger {
+  background: var(--danger);
+  color: white;
+}
+
+.actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.empty {
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--muted);
+}
+
+
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.emptyState h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--fg);
+}
+
+.emptyState p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Media queries mejoradas para responsive design */
+@media (max-width: 1024px) {
+  .tableWrap {
+    padding: 0 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .tableWrap {
+    padding: 0 0.5rem;
+    margin: 1rem auto;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+  }
+
+  .header h2 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .btnPrimary {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .table {
+    font-size: 0.85rem;
+  }
+  
+  .table th,
+  .table td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .table th {
+    font-size: 0.8rem;
+  }
+  
+  .actions {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .actions button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    width: 100%;
+  }
+
+  /* Esconder algunas columnas en tablets */
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .tableWrap {
+    margin: 0.5rem auto;
+  }
+
+  .header {
+    margin-bottom: 1rem;
+  }
+
+  .header h2 {
+    font-size: 1.25rem;
+  }
+
+  .tableContainer {
+    border-radius: 8px;
+    margin: 0;
+  }
+
+  /* Esconder más columnas en móviles */
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.6rem 0.4rem;
+  }
+
+  .itemName {
+    font-size: 0.9rem;
+  }
+
+  .price {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tableWrap {
+    padding: 0;
+    margin: 0;
+  }
+
+  .header {
+    padding: 0 1rem;
+  }
+
+  .tableContainer {
+    overflow-x: auto;
+    margin: 0 -0.5rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .table {
+    min-width: 500px;
+    font-size: 0.8rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.5rem 0.3rem;
+    white-space: nowrap;
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: 1rem;
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+    z-index: 1;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 1rem;
+    position: sticky;
+    right: 0;
+    background: var(--bg);
+    z-index: 1;
+  }
+
+  .actions {
+    gap: 0.2rem;
+    min-width: 80px;
+  }
+
+  .actions button {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+    min-width: 35px;
+  }
+
+  .emptyState {
+    padding: 2rem 1rem;
+  }
+
+  .emptyState h3 {
+    font-size: 1.1rem;
+  }
+
+  .emptyState p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .table {
+    min-width: 420px;
+  }
+
+  .table th,
+  .table td {
+    font-size: 0.75rem;
+  }
+
+  .actions button {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.4rem;
+  }
+}
