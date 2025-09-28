@@ -19,10 +19,10 @@ class ItemsController
     }
 
     // Create an item
-    public function create(Request $request) {
+    public function store(Request $request) {
         $data = $request->validate([
             'name' => 'required|string|min:4|max:255',
-            'description' => 'required|text|min:5',
+            'description' => 'required|string|min:5',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0'
         ]);
@@ -36,7 +36,7 @@ class ItemsController
     public function update(Request $request, Item $item) {
         $data = $request->validate([
             'name' => 'required|string|min:4|max:255',
-            'description' => 'required|text|min:5',
+            'description' => 'required|string|min:5',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0'
         ]);
