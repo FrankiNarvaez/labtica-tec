@@ -1,0 +1,50 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: moodle-db
+    environment:
+      MYSQL_ROOT_PASSWORD: mysql
+      MYSQL_DATABASE: moodle
+      MYSQL_USER: moodle
+      MYSQL_PASSWORD: moodle
+    ports:
+      - "3306:3306" # opcional, solo si quieres conectarte desde el host
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        ["CMD-SHELL", "mysqladmin ping -uroot -pmysql -h 127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  moodle:
+    image: bitnami/moodle:4.5
+    container_name: moodle-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080" # http://localhost:8080
+      # - "8443:8443"   # (opcional) HTTPS auto-firmado
+    environment:
+      - MOODLE_DATABASE_TYPE=mysqli
+      - MOODLE_DATABASE_HOST=mysql
+      - MOODLE_DATABASE_PORT_NUMBER=3306
+      - MOODLE_DATABASE_NAME=moodle
+      - MOODLE_DATABASE_USER=moodle
+      - MOODLE_DATABASE_PASSWORD=moodle
+      - MOODLE_USERNAME=admin
+      - MOODLE_PASSWORD=Admin123!
+      - MOODLE_EMAIL=admin@example.com
+      - MOODLE_SITE_NAME=Moodle Local
+      - PHP_UPLOAD_MAX_FILESIZE=128M
+      - PHP_POST_MAX_SIZE=128M
+      - BITNAMI_DEBUG=true
+    volumes:
+      - ./data/moodle:/bitnami/moodle
+      - ./data/moodledata:/bitnami/moodledata
+
+volumes:
+  dbdata:
