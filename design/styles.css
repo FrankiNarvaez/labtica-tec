@@ -1,0 +1,584 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --turquoise-bg: #4ECDC4;
+  --green-title: #8BC34A;
+  --orange-btn: #FF6B35;
+  --pink-progress: #E91E63;
+  --white: #FFFFFF;
+  --shadow-dark: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: var(--turquoise-bg) url('assets/bg.png') no-repeat center center;
+  background-size: cover;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Styles */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.combo-title {
+  background: var(--green-title);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 12px var(--shadow-dark);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.home-btn {
+  width: 80px;
+  height: 80px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  border: none;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 100;
+}
+
+.home-btn:hover {
+  transform: scale(1.1);
+}
+
+.home-btn img {
+  width: 50px;
+  height: 50px;
+}
+
+/* Main Content Layout */
+.main-content {
+  flex: 1;
+  display: flex;
+  position: relative;
+  min-height: calc(100vh - 120px);
+  padding: 0 40px;
+}
+
+/* Vertical dotted lines separator */
+.main-content::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  bottom: 10%;
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    white 0px,
+    white 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+/* First div: Scattered Food Items */
+.scattered-items {
+  flex: 1;
+  position: relative;
+  min-height: 100%;
+}
+
+.scattered-items img {
+  position: absolute;
+  filter: drop-shadow(0 4px 8px var(--shadow-dark));
+  transition: transform 0.3s ease;
+  animation: float 3s ease-in-out infinite;
+}
+
+.scattered-items img:hover {
+  transform: scale(1.1) rotate(5deg);
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(var(--rotation, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--rotation, 0deg)); }
+}
+
+/* Individual Scattered Item Positions */
+.item-fries {
+  width: 120px;
+  top: 15%;
+  left: 35%;
+  --rotation: -15deg;
+  z-index: 3;
+  animation-delay: 0s;
+}
+
+.item-chicken {
+  width: 140px;
+  top: 40%;
+  left: 40%;
+  --rotation: 10deg;
+  z-index: 4;
+  animation-delay: 0.5s;
+}
+
+.item-sauces {
+  width: 100px;
+  top: 25%;
+  left: 55%;
+  --rotation: -8deg;
+  z-index: 2;
+  animation-delay: 1s;
+}
+
+.item-sauce-jar {
+  width: 80px;
+  top: 35%;
+  left: 25%;
+  --rotation: 12deg;
+  z-index: 3;
+  animation-delay: 1.5s;
+}
+
+.item-napkin {
+  width: 90px;
+  top: 60%;
+  left: 42%;
+  --rotation: -20deg;
+  z-index: 2;
+  animation-delay: 2s;
+}
+
+/* Second div: Combo Section */
+.combo-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 30px;
+  position: relative;
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 300px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.progress-fill {
+  width: 85%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #E91E63 0px,
+    #E91E63 8px,
+    #FF4081 8px,
+    #FF4081 16px
+  );
+  border-radius: 12px;
+  position: relative;
+  animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+  0% { background-position: 0 0; }
+  100% { background-position: 16px 0; }
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0px,
+    transparent 4px,
+    rgba(255, 255, 255, 0.2) 4px,
+    rgba(255, 255, 255, 0.2) 8px
+  );
+  border-radius: 12px;
+}
+
+/* Selection Button */
+.selection-area {
+  margin-bottom: 20px;
+}
+
+.select-btn {
+  background: var(--orange-btn);
+  color: var(--white);
+  border: none;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow-dark);
+  transition: all 0.2s ease;
+}
+
+.select-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-dark);
+}
+
+.select-btn:active {
+  transform: translateY(0);
+}
+
+/* Combo Tray */
+.combo-tray {
+  position: relative;
+}
+
+.tray-image {
+  width: 350px;
+  height: auto;
+  filter: drop-shadow(0 8px 16px var(--shadow-dark));
+}
+
+/* Items positioned on the tray */
+.combo-tray img:not(.tray-image) {
+  position: absolute;
+  filter: drop-shadow(0 2px 4px var(--shadow-dark));
+  z-index: 10;
+}
+
+.tray-fries {
+  width: 80px;
+  top: 36%;
+  left: 25%;
+}
+
+.tray-chicken {
+  top: 48%;
+  left: 13%;
+}
+
+.tray-sauces {
+  width: 40px;
+  top: 50%;
+  right: 35%;
+}
+
+.tray-sauce-jar {
+  width: 50px;
+  top: 27%;
+  right: 38%;
+}
+
+.tray-napkin {
+  width: 55px;
+  bottom: 0%;
+  right: 8%;
+}
+
+/* Responsive Design */
+
+/* Desktop Large (1200px+) */
+@media (min-width: 1200px) {
+  .main-content {
+    padding: 0 60px;
+  }
+  
+  .combo-title {
+    font-size: 2.2rem;
+  }
+  
+  .home-btn {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .home-btn img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .tray-image {
+    width: 400px;
+  }
+  
+  .tray-fries { width: 90px; }
+  .tray-chicken { width: 80px; }
+  .tray-sauces { width: 65px; }
+  .tray-sauce-jar { width: 60px; }
+  .tray-napkin { width: 115px; }
+  
+  .progress-bar {
+    width: 350px;
+  }
+}
+
+/* Tablet (768px to 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .header {
+    padding: 15px 30px;
+  }
+  
+  .combo-title {
+    font-size: 1.6rem;
+    padding: 10px 20px;
+  }
+  
+  .home-btn {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .home-btn img {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .combo-section {
+    padding: 30px;
+  }
+  
+  .main-content::before {
+    top: 5%;
+    bottom: 5%;
+  }
+  
+  .tray-image {
+    width: 300px;
+  }
+  
+  .tray-fries { width: 65px; }
+  .tray-chicken { 
+    width: 70px;
+    top: 44%;
+  }
+  .tray-sauces { width: 45px; }
+  .tray-sauce-jar { width: 40px; }
+  .tray-napkin { width: 85px; }
+  
+  .progress-bar {
+    width: 250px;
+  }
+  
+  /* Adjust scattered items for tablet */
+  .item-fries {
+    width: 100px;
+    top: 12%;
+    left: 25%;
+  }
+  
+  .item-chicken {
+    width: 120px;
+    top: 42%;
+    left: 35%;
+  }
+  
+  .item-sauces {
+    width: 85px;
+    top: 22%;
+    left: 65%;
+  }
+  
+  .item-sauce-jar {
+    width: 70px;
+    top: 37%;
+    left: 15%;
+  }
+  
+  .item-napkin {
+    width: 75px;
+    top: 67%;
+    left: 50%;
+  }
+}
+
+/* Mobile (767px and below) */
+@media (max-width: 767px) {
+  .header {
+    padding: 10px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .combo-title {
+    font-size: 1.4rem;
+    padding: 8px 16px;
+  }
+  
+  .home-btn {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .home-btn img {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .main-content {
+    flex-direction: column;
+    min-height: calc(100vh - 140px);
+    padding: 0 20px;
+  }
+  
+  .main-content::before {
+    display: none;
+  }
+  
+  .scattered-items {
+    height: 200px;
+    flex: none;
+  }
+  
+  .combo-section {
+    padding: 20px;
+    flex: 1;
+  }
+  
+  .tray-image {
+    width: 250px;
+  }
+  
+  .tray-fries { width: 55px; }
+  .tray-chicken { 
+    width: 60px;
+    top: 42%;
+  }
+  .tray-sauces { width: 37px; }
+  .tray-sauce-jar { width: 30px; }
+  .tray-napkin { width: 73px; }
+  
+  .progress-bar {
+    width: 200px;
+    height: 16px;
+  }
+  
+  .select-btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+  
+  /* Adjust scattered items for mobile */
+  .item-fries {
+    width: 60px;
+    top: 20%;
+    left: 10%;
+  }
+  
+  .item-chicken {
+    width: 70px;
+    top: 30%;
+    left: 30%;
+  }
+  
+  .item-sauces {
+    width: 50px;
+    top: 10%;
+    left: 50%;
+  }
+  
+  .item-sauce-jar {
+    width: 45px;
+    top: 40%;
+    left: 5%;
+  }
+  
+  .item-napkin {
+    width: 55px;
+    top: 50%;
+    left: 60%;
+  }
+}
+
+/* Extra small mobile (480px and below) */
+@media (max-width: 480px) {
+  .combo-title {
+    font-size: 1.2rem;
+    padding: 6px 12px;
+  }
+  
+  .home-btn {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .home-btn img {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .tray-image {
+    width: 220px;
+  }
+  
+  .tray-fries { width: 45px; }
+  .tray-chicken { width: 55px; }
+  .tray-sauces { width: 30px; }
+  .tray-sauce-jar { width: 25px; }
+  .tray-napkin { width: 30px; }
+  
+  .progress-bar {
+    width: 150px;
+    height: 14px;
+  }
+  
+  .select-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  /* Further reduce scattered items for extra small screens */
+  .item-fries {
+    width: 50px;
+  }
+  
+  .item-chicken {
+    width: 60px;
+  }
+  
+  .item-sauces {
+    width: 40px;
+  }
+  
+  .item-sauce-jar {
+    width: 35px;
+  }
+  
+  .item-napkin {
+    width: 35px;
+  }
+}
